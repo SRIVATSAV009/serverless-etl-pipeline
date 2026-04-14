@@ -1,0 +1,5 @@
+{"transaction_id":"TXN-20250413-001","store_id":"STORE-DAL-01","product_id":"SKU-BREAD-WW","quantity":2,"price":4.99,"discount":0,"customer_id":"CUST-8821","channel":"in-store","timestamp":"2025-04-13T08:15:32Z"}
+{"transaction_id":"TXN-20250413-002","store_id":"STORE-DAL-02","product_id":"SKU-MILK-2P","quantity":1,"price":3.49,"discount":5,"customer_id":"CUST-4432","channel":"in-store","timestamp":"2025-04-13T08:22:10Z"}
+{"transaction_id":"TXN-20250413-003","store_id":"STORE-DAL-01","product_id":"SKU-EGGS-DZ","quantity":1,"price":5.99,"discount":0,"customer_id":null,"channel":"online","timestamp":"2025-04-13T08:31:45Z"}
+{"transaction_id":"TXN-20250413-004","store_id":"STORE-HOU-03","product_id":"SKU-CHKN-BR","quantity":3,"price":8.99,"discount":10,"customer_id":"CUST-9910","channel":"in-store","timestamp":"2025-04-13T09:05:22Z"}
+{"transaction_id":"TXN-20250413-005","store_id":"STORE-DAL-01","product_id":"SKU-APPL-RD","quantity":4,"price":1.29,"discount":0,"customer_id":"CUST-2251","channel":"online","timestamp":"2025-04-13T09:12:08Z"}

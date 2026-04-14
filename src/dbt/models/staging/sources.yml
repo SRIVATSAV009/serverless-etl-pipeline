@@ -1,0 +1,60 @@
+version: 2
+
+sources:
+  - name: staging
+    database: ETL_DB
+    schema: STAGING
+    tables:
+      - name: stg_sales
+        description: "Raw sales transactions ingested via Snowpipe from S3"
+        columns:
+          - name: transaction_id
+            description: "Unique transaction identifier"
+            tests:
+              - not_null
+              - unique
+          - name: store_id
+            tests: [not_null]
+          - name: product_id
+            tests: [not_null]
+          - name: net_revenue
+            tests:
+              - not_null
+              - dbt_utils.expression_is_true:
+                  expression: ">= 0"
+          - name: event_timestamp
+            tests: [not_null]
+          - name: channel
+            tests:
+              - accepted_values:
+                  values: ['online', 'in-store']
+
+      - name: stg_inventory
+        description: "Inventory snapshots ingested via Snowpipe"
+        columns:
+          - name: sku
+            tests: [not_null]
+          - name: store_id
+            tests: [not_null]
+          - name: quantity_on_hand
+            tests:
+              - not_null
+              - dbt_utils.expression_is_true:
+                  expression: ">= 0"
+
+models:
+  - name: mart_daily_sales
+    description: "Daily sales aggregation — source for Power BI dashboards"
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: net_revenue
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: transaction_count
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
